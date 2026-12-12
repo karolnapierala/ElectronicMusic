@@ -1,0 +1,82 @@
+package com.sample.rules;
+
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+global com.sample.Gui gui;
+
+rule "Collect Initial Listener Profile"
+    when
+        not ListenerProfile()
+    then
+        List<String> styles = Arrays.asList(
+            StartingStyle.ROCK_MUSIC.getResourceKey(),
+            StartingStyle.RAP_MUSIC.getResourceKey(),
+            StartingStyle.DAFT_PUNK_DISCOVERY.getResourceKey()
+        );
+        String chosenStyle = gui.ask(null, "PROMPT_STARTING_STYLE", styles);
+        insert(new ListenerProfile(StartingStyle.valueOf(chosenStyle)));
+end
+
+rule "Enter Graph From Rock Music"
+    when
+        ListenerProfile(startingStyle == StartingStyle.ROCK_MUSIC)
+        not ListeningFocus()
+    then
+        List<String> history = new ArrayList<String>();
+        history.add(Album.RADIOHEAD_OK_COMPUTER.getResourceKey());
+        insert(new ListeningFocus(Album.RADIOHEAD_OK_COMPUTER, history));
+end
+
+rule "Enter Graph From Rap Music"
+    when
+        ListenerProfile(startingStyle == StartingStyle.RAP_MUSIC)
+        not ListeningFocus()
+    then
+        List<String> history = new ArrayList<String>();
+        history.add(Album.KANYE_WEST_808S_AND_HEARTBREAK.getResourceKey());
+        insert(new ListeningFocus(Album.KANYE_WEST_808S_AND_HEARTBREAK, history));
+end
+
+rule "Enter Graph From Daft Punk Discovery"
+    when
+        ListenerProfile(startingStyle == StartingStyle.DAFT_PUNK_DISCOVERY)
+        not ListeningFocus()
+    then
+        List<String> history = new ArrayList<String>();
+        history.add(Album.DAFT_PUNK_DISCOVERY.getResourceKey());
+        insert(new ListeningFocus(Album.DAFT_PUNK_DISCOVERY, history));
+end
+
+rule "Conclude At Leaf Destination Album"
+    when
+        $focus : ListeningFocus($album : currentAlbum, currentAlbum in (
+            Album.MORT_GARSON_PLANTASIA,
+            Album.JAMES_BLAKE_JAMES_BLAKE,
+            Album.BRIAN_ENO_AMBIENT_1,
+            Album.HELIOS_EINGYA,
+            Album.SASHA_JOHN_DIGWEED_NORTHERN_EXPOSURE,
+            Album.JUSTICE_CROSS
+        ))
+        not FinalRecommendation()
+    then
+        insert(new FinalRecommendation($album, $focus.getVisited()));
+end
+
+rule "Conclude When Listener Keeps Current Album"
+    when
+        $focus : ListeningFocus($album : currentAlbum)
+        $fb : AlbumFeedback(album == $album, reaction == ListeningReaction.KEEP_THIS_ALBUM)
+        not FinalRecommendation()
+    then
+        retract($fb);
+        insert(new FinalRecommendation($album, $focus.getVisited()));
+end
+
+rule "Present Final Recommendation"
+    when
+        FinalRecommendation($album : album, $path : listeningPath)
+    then
+        gui.showResult("CONCLUSION_TITLE", $album.getResourceKey(), $path);
+end

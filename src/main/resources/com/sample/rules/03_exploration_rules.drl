@@ -1,0 +1,1464 @@
+package com.sample.rules;
+
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+global com.sample.Gui gui;
+
+rule "Evaluate: Radiohead - OK Computer"
+    when
+        ListeningFocus(currentAlbum == Album.RADIOHEAD_OK_COMPUTER)
+        not AlbumFeedback(album == Album.RADIOHEAD_OK_COMPUTER)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.BASICALLY_JUST_ROCK.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.RADIOHEAD_OK_COMPUTER.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.RADIOHEAD_OK_COMPUTER, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: OK Computer -> Kid A"
+    when
+        $f : ListeningFocus(currentAlbum == Album.RADIOHEAD_OK_COMPUTER)
+        $fb : AlbumFeedback(album == Album.RADIOHEAD_OK_COMPUTER, reaction == ListeningReaction.BASICALLY_JUST_ROCK)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.RADIOHEAD_KID_A.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.RADIOHEAD_KID_A), setVisited(next) };
+end
+
+rule "Evaluate: Radiohead - Kid A"
+    when
+        ListeningFocus(currentAlbum == Album.RADIOHEAD_KID_A)
+        not AlbumFeedback(album == Album.RADIOHEAD_KID_A)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.KEEP_GUITARS_FOR_NOW.getResourceKey(),
+            ListeningReaction.WEIRD_ELECTRONIC_WITH_VOCALS.getResourceKey(),
+            ListeningReaction.TOO_MUCH_ELECTRONIC_FOR_ME.getResourceKey(),
+            ListeningReaction.LIKED_DRUMS_BLEEPS_ABSTRACT.getResourceKey(),
+            ListeningReaction.LIKED_DRUMS_BLEEPS_CLASSIC.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.RADIOHEAD_KID_A.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.RADIOHEAD_KID_A, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Kid A -> Darkside Psychic"
+    when
+        $f : ListeningFocus(currentAlbum == Album.RADIOHEAD_KID_A)
+        $fb : AlbumFeedback(album == Album.RADIOHEAD_KID_A, reaction == ListeningReaction.KEEP_GUITARS_FOR_NOW)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.DARKSIDE_PSYCHIC.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.DARKSIDE_PSYCHIC), setVisited(next) };
+end
+
+rule "Transition: Kid A -> The Knife Silent Shout"
+    when
+        $f : ListeningFocus(currentAlbum == Album.RADIOHEAD_KID_A)
+        $fb : AlbumFeedback(album == Album.RADIOHEAD_KID_A, reaction == ListeningReaction.WEIRD_ELECTRONIC_WITH_VOCALS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.THE_KNIFE_SILENT_SHOUT.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.THE_KNIFE_SILENT_SHOUT), setVisited(next) };
+end
+
+rule "Transition: Kid A -> Godspeed You! Black Emperor"
+    when
+        $f : ListeningFocus(currentAlbum == Album.RADIOHEAD_KID_A)
+        $fb : AlbumFeedback(album == Album.RADIOHEAD_KID_A, reaction == ListeningReaction.TOO_MUCH_ELECTRONIC_FOR_ME)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS), setVisited(next) };
+end
+
+rule "Transition: Kid A -> Autechre Amber"
+    when
+        $f : ListeningFocus(currentAlbum == Album.RADIOHEAD_KID_A)
+        $fb : AlbumFeedback(album == Album.RADIOHEAD_KID_A, reaction == ListeningReaction.LIKED_DRUMS_BLEEPS_ABSTRACT)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.AUTECHRE_AMBER.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.AUTECHRE_AMBER), setVisited(next) };
+end
+
+rule "Transition: Kid A -> Aphex Twin SAW"
+    when
+        $f : ListeningFocus(currentAlbum == Album.RADIOHEAD_KID_A)
+        $fb : AlbumFeedback(album == Album.RADIOHEAD_KID_A, reaction == ListeningReaction.LIKED_DRUMS_BLEEPS_CLASSIC)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.APHEX_TWIN_SAW.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.APHEX_TWIN_SAW), setVisited(next) };
+end
+
+rule "Evaluate: Darkside - Psychic"
+    when
+        ListeningFocus(currentAlbum == Album.DARKSIDE_PSYCHIC)
+        not AlbumFeedback(album == Album.DARKSIDE_PSYCHIC)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.LOSE_GUITARS_READY.getResourceKey(),
+            ListeningReaction.READY_FOR_ELECTRONIC_NOW.getResourceKey(),
+            ListeningReaction.WHERE_TO_GO_FROM_HERE.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.DARKSIDE_PSYCHIC.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.DARKSIDE_PSYCHIC, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Darkside -> James Blake"
+    when
+        $f : ListeningFocus(currentAlbum == Album.DARKSIDE_PSYCHIC)
+        $fb : AlbumFeedback(album == Album.DARKSIDE_PSYCHIC, reaction == ListeningReaction.LOSE_GUITARS_READY)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.JAMES_BLAKE_JAMES_BLAKE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.JAMES_BLAKE_JAMES_BLAKE), setVisited(next) };
+end
+
+rule "Transition: Darkside -> Nicolas Jaar"
+    when
+        $f : ListeningFocus(currentAlbum == Album.DARKSIDE_PSYCHIC)
+        $fb : AlbumFeedback(album == Album.DARKSIDE_PSYCHIC, reaction == ListeningReaction.READY_FOR_ELECTRONIC_NOW)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE), setVisited(next) };
+end
+
+rule "Transition: Darkside -> Bonobo Black Sands"
+    when
+        $f : ListeningFocus(currentAlbum == Album.DARKSIDE_PSYCHIC)
+        $fb : AlbumFeedback(album == Album.DARKSIDE_PSYCHIC, reaction == ListeningReaction.WHERE_TO_GO_FROM_HERE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.BONOBO_BLACK_SANDS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.BONOBO_BLACK_SANDS), setVisited(next) };
+end
+
+rule "Evaluate: The Knife - Silent Shout"
+    when
+        ListeningFocus(currentAlbum == Album.THE_KNIFE_SILENT_SHOUT)
+        not AlbumFeedback(album == Album.THE_KNIFE_SILENT_SHOUT)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.TOO_WEIRD.getResourceKey(),
+            ListeningReaction.TAKE_OUT_VOCALS_FOCUS.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.THE_KNIFE_SILENT_SHOUT.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.THE_KNIFE_SILENT_SHOUT, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: The Knife -> Darkside Psychic"
+    when
+        $f : ListeningFocus(currentAlbum == Album.THE_KNIFE_SILENT_SHOUT)
+        $fb : AlbumFeedback(album == Album.THE_KNIFE_SILENT_SHOUT, reaction == ListeningReaction.TOO_WEIRD)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.DARKSIDE_PSYCHIC.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.DARKSIDE_PSYCHIC), setVisited(next) };
+end
+
+rule "Transition: The Knife -> TOKIMONSTA Midnight Menu"
+    when
+        $f : ListeningFocus(currentAlbum == Album.THE_KNIFE_SILENT_SHOUT)
+        $fb : AlbumFeedback(album == Album.THE_KNIFE_SILENT_SHOUT, reaction == ListeningReaction.TAKE_OUT_VOCALS_FOCUS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.TOKIMONSTA_MIDNIGHT_MENU.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.TOKIMONSTA_MIDNIGHT_MENU), setVisited(next) };
+end
+
+rule "Evaluate: Nicolas Jaar - Space Is Only Noise"
+    when
+        ListeningFocus(currentAlbum == Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE)
+        not AlbumFeedback(album == Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.MORE_VOCAL_FOCUS.getResourceKey(),
+            ListeningReaction.TOO_BUSY_AND_MELODIOUS.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Nicolas Jaar -> James Blake"
+    when
+        $f : ListeningFocus(currentAlbum == Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE)
+        $fb : AlbumFeedback(album == Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE, reaction == ListeningReaction.MORE_VOCAL_FOCUS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.JAMES_BLAKE_JAMES_BLAKE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.JAMES_BLAKE_JAMES_BLAKE), setVisited(next) };
+end
+
+rule "Transition: Nicolas Jaar -> Villalobos Alcachofa"
+    when
+        $f : ListeningFocus(currentAlbum == Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE)
+        $fb : AlbumFeedback(album == Album.NICOLAS_JAAR_SPACE_IS_ONLY_NOISE, reaction == ListeningReaction.TOO_BUSY_AND_MELODIOUS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.VILLALOBOS_ALCACHOFA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.VILLALOBOS_ALCACHOFA), setVisited(next) };
+end
+
+rule "Evaluate: Villalobos - Alcachofa"
+    when
+        ListeningFocus(currentAlbum == Album.VILLALOBOS_ALCACHOFA)
+        not AlbumFeedback(album == Album.VILLALOBOS_ALCACHOFA)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey(),
+            ListeningReaction.BACKWARDS_TRADITIONAL_HOUSE.getResourceKey()
+        );
+        String ans = gui.ask(Album.VILLALOBOS_ALCACHOFA.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.VILLALOBOS_ALCACHOFA, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Villalobos -> Orbital Brown Album"
+    when
+        $f : ListeningFocus(currentAlbum == Album.VILLALOBOS_ALCACHOFA)
+        $fb : AlbumFeedback(album == Album.VILLALOBOS_ALCACHOFA, reaction == ListeningReaction.BACKWARDS_TRADITIONAL_HOUSE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.ORBITAL_BROWN_ALBUM.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.ORBITAL_BROWN_ALBUM), setVisited(next) };
+end
+
+rule "Evaluate: Bonobo - Black Sands"
+    when
+        ListeningFocus(currentAlbum == Album.BONOBO_BLACK_SANDS)
+        not AlbumFeedback(album == Album.BONOBO_BLACK_SANDS)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.CHILL_IT_OUT.getResourceKey(),
+            ListeningReaction.MORE_LUSH_ORGANIC_TO_HIPHOP.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.BONOBO_BLACK_SANDS.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.BONOBO_BLACK_SANDS, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Bonobo -> Tycho Dive"
+    when
+        $f : ListeningFocus(currentAlbum == Album.BONOBO_BLACK_SANDS)
+        $fb : AlbumFeedback(album == Album.BONOBO_BLACK_SANDS, reaction == ListeningReaction.CHILL_IT_OUT)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.TYCHO_DIVE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.TYCHO_DIVE), setVisited(next) };
+end
+
+rule "Transition: Bonobo -> Nujabes Metaphorical Music"
+    when
+        $f : ListeningFocus(currentAlbum == Album.BONOBO_BLACK_SANDS)
+        $fb : AlbumFeedback(album == Album.BONOBO_BLACK_SANDS, reaction == ListeningReaction.MORE_LUSH_ORGANIC_TO_HIPHOP)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.NUJABES_METAPHORICAL_MUSIC.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.NUJABES_METAPHORICAL_MUSIC), setVisited(next) };
+end
+
+rule "Evaluate: Tycho - Dive"
+    when
+        ListeningFocus(currentAlbum == Album.TYCHO_DIVE)
+        not AlbumFeedback(album == Album.TYCHO_DIVE)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.STRANGER_EIGHTIES_EDU_FILM.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.TYCHO_DIVE.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.TYCHO_DIVE, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Tycho -> Boards of Canada"
+    when
+        $f : ListeningFocus(currentAlbum == Album.TYCHO_DIVE)
+        $fb : AlbumFeedback(album == Album.TYCHO_DIVE, reaction == ListeningReaction.STRANGER_EIGHTIES_EDU_FILM)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.BOARDS_OF_CANADA_MHTRTC.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.BOARDS_OF_CANADA_MHTRTC), setVisited(next) };
+end
+
+rule "Evaluate: Godspeed You! Black Emperor"
+    when
+        ListeningFocus(currentAlbum == Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS)
+        not AlbumFeedback(album == Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.LOVE_BUILDUPS_ELECTRONIC.getResourceKey(),
+            ListeningReaction.HANDLE_WAY_MORE_MINIMAL.getResourceKey(),
+            ListeningReaction.POST_ROCK_STRUCTURE_SCALE.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Godspeed -> Fuck Buttons Tarot Sport"
+    when
+        $f : ListeningFocus(currentAlbum == Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS)
+        $fb : AlbumFeedback(album == Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS, reaction == ListeningReaction.LOVE_BUILDUPS_ELECTRONIC)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.FUCK_BUTTONS_TAROT_SPORT.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.FUCK_BUTTONS_TAROT_SPORT), setVisited(next) };
+end
+
+rule "Transition: Godspeed -> Neu!"
+    when
+        $f : ListeningFocus(currentAlbum == Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS)
+        $fb : AlbumFeedback(album == Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS, reaction == ListeningReaction.HANDLE_WAY_MORE_MINIMAL)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.NEU_NEU.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.NEU_NEU), setVisited(next) };
+end
+
+rule "Transition: Godspeed -> Kashiwa Daisuke"
+    when
+        $f : ListeningFocus(currentAlbum == Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS)
+        $fb : AlbumFeedback(album == Album.GODSPEED_LIFT_YOUR_SKINNY_FISTS, reaction == ListeningReaction.POST_ROCK_STRUCTURE_SCALE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.KASHIWA_DAISUKE_PROGRAM_MUSIC.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.KASHIWA_DAISUKE_PROGRAM_MUSIC), setVisited(next) };
+end
+
+rule "Evaluate: Fuck Buttons - Tarot Sport"
+    when
+        ListeningFocus(currentAlbum == Album.FUCK_BUTTONS_TAROT_SPORT)
+        not AlbumFeedback(album == Album.FUCK_BUTTONS_TAROT_SPORT)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.MORE_QUIETER_THOUGH.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.FUCK_BUTTONS_TAROT_SPORT.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.FUCK_BUTTONS_TAROT_SPORT, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Fuck Buttons -> Tangerine Dream Phaedra"
+    when
+        $f : ListeningFocus(currentAlbum == Album.FUCK_BUTTONS_TAROT_SPORT)
+        $fb : AlbumFeedback(album == Album.FUCK_BUTTONS_TAROT_SPORT, reaction == ListeningReaction.MORE_QUIETER_THOUGH)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.TANGERINE_DREAM_PHAEDRA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.TANGERINE_DREAM_PHAEDRA), setVisited(next) };
+end
+
+rule "Evaluate: Neu! - Neu!"
+    when
+        ListeningFocus(currentAlbum == Album.NEU_NEU)
+        not AlbumFeedback(album == Album.NEU_NEU)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.MORE_ELECTRONIC_INFLUENCE.getResourceKey(),
+            ListeningReaction.THIS_BUT_ELECTRONIC_HYPNOTIC.getResourceKey(),
+            ListeningReaction.THIS_BUT_ELECTRONIC_COSMIC.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.NEU_NEU.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.NEU_NEU, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Neu! -> Manuel Gottsching E2-E4"
+    when
+        $f : ListeningFocus(currentAlbum == Album.NEU_NEU)
+        $fb : AlbumFeedback(album == Album.NEU_NEU, reaction == ListeningReaction.MORE_ELECTRONIC_INFLUENCE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.MANUEL_GOTTSCHING_E2_E4.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.MANUEL_GOTTSCHING_E2_E4), setVisited(next) };
+end
+
+rule "Transition: Neu! -> Klaus Schulze Timewind"
+    when
+        $f : ListeningFocus(currentAlbum == Album.NEU_NEU)
+        $fb : AlbumFeedback(album == Album.NEU_NEU, reaction == ListeningReaction.THIS_BUT_ELECTRONIC_HYPNOTIC)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.KLAUS_SCHULZE_TIMEWIND.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.KLAUS_SCHULZE_TIMEWIND), setVisited(next) };
+end
+
+rule "Transition: Neu! -> Tangerine Dream Phaedra"
+    when
+        $f : ListeningFocus(currentAlbum == Album.NEU_NEU)
+        $fb : AlbumFeedback(album == Album.NEU_NEU, reaction == ListeningReaction.THIS_BUT_ELECTRONIC_COSMIC)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.TANGERINE_DREAM_PHAEDRA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.TANGERINE_DREAM_PHAEDRA), setVisited(next) };
+end
+
+rule "Evaluate: Manuel Gottsching - E2-E4"
+    when
+        ListeningFocus(currentAlbum == Album.MANUEL_GOTTSCHING_E2_E4)
+        not AlbumFeedback(album == Album.MANUEL_GOTTSCHING_E2_E4)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.FULLY_ELECTRONIC_NOW.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.MANUEL_GOTTSCHING_E2_E4.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.MANUEL_GOTTSCHING_E2_E4, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Manuel Gottsching -> Tangerine Dream Phaedra"
+    when
+        $f : ListeningFocus(currentAlbum == Album.MANUEL_GOTTSCHING_E2_E4)
+        $fb : AlbumFeedback(album == Album.MANUEL_GOTTSCHING_E2_E4, reaction == ListeningReaction.FULLY_ELECTRONIC_NOW)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.TANGERINE_DREAM_PHAEDRA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.TANGERINE_DREAM_PHAEDRA), setVisited(next) };
+end
+
+rule "Evaluate: Kashiwa Daisuke - Program Music"
+    when
+        ListeningFocus(currentAlbum == Album.KASHIWA_DAISUKE_PROGRAM_MUSIC)
+        not AlbumFeedback(album == Album.KASHIWA_DAISUKE_PROGRAM_MUSIC)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.LIKE_GLITCHY_DRUMS.getResourceKey(),
+            ListeningReaction.LIKE_MORE_AMBIENT_PARTS.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.KASHIWA_DAISUKE_PROGRAM_MUSIC.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.KASHIWA_DAISUKE_PROGRAM_MUSIC, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Kashiwa Daisuke -> Autechre Amber"
+    when
+        $f : ListeningFocus(currentAlbum == Album.KASHIWA_DAISUKE_PROGRAM_MUSIC)
+        $fb : AlbumFeedback(album == Album.KASHIWA_DAISUKE_PROGRAM_MUSIC, reaction == ListeningReaction.LIKE_GLITCHY_DRUMS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.AUTECHRE_AMBER.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.AUTECHRE_AMBER), setVisited(next) };
+end
+
+rule "Transition: Kashiwa Daisuke -> Tangerine Dream Phaedra"
+    when
+        $f : ListeningFocus(currentAlbum == Album.KASHIWA_DAISUKE_PROGRAM_MUSIC)
+        $fb : AlbumFeedback(album == Album.KASHIWA_DAISUKE_PROGRAM_MUSIC, reaction == ListeningReaction.LIKE_MORE_AMBIENT_PARTS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.TANGERINE_DREAM_PHAEDRA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.TANGERINE_DREAM_PHAEDRA), setVisited(next) };
+end
+
+rule "Evaluate: Autechre - Amber"
+    when
+        ListeningFocus(currentAlbum == Album.AUTECHRE_AMBER)
+        not AlbumFeedback(album == Album.AUTECHRE_AMBER)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.NOT_TALENTLESS_BUTTON_PUSHING.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.AUTECHRE_AMBER.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.AUTECHRE_AMBER, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Autechre -> Aphex Twin Drukqs"
+    when
+        $f : ListeningFocus(currentAlbum == Album.AUTECHRE_AMBER)
+        $fb : AlbumFeedback(album == Album.AUTECHRE_AMBER, reaction == ListeningReaction.NOT_TALENTLESS_BUTTON_PUSHING)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.APHEX_TWIN_DRUKQS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.APHEX_TWIN_DRUKQS), setVisited(next) };
+end
+
+rule "Evaluate: Boards of Canada"
+    when
+        ListeningFocus(currentAlbum == Album.BOARDS_OF_CANADA_MHTRTC)
+        not AlbumFeedback(album == Album.BOARDS_OF_CANADA_MHTRTC)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.MORE_ELECTRIC_FEELING.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.BOARDS_OF_CANADA_MHTRTC.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.BOARDS_OF_CANADA_MHTRTC, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Boards of Canada -> Aphex Twin SAW"
+    when
+        $f : ListeningFocus(currentAlbum == Album.BOARDS_OF_CANADA_MHTRTC)
+        $fb : AlbumFeedback(album == Album.BOARDS_OF_CANADA_MHTRTC, reaction == ListeningReaction.MORE_ELECTRIC_FEELING)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.APHEX_TWIN_SAW.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.APHEX_TWIN_SAW), setVisited(next) };
+end
+
+rule "Evaluate: Aphex Twin - Selected Ambient Works"
+    when
+        ListeningFocus(currentAlbum == Album.APHEX_TWIN_SAW)
+        not AlbumFeedback(album == Album.APHEX_TWIN_SAW)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.SOUNDS_DATED_MORE_RECENT.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.APHEX_TWIN_SAW.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.APHEX_TWIN_SAW, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Aphex Twin SAW -> Flying Lotus Cosmogramma"
+    when
+        $f : ListeningFocus(currentAlbum == Album.APHEX_TWIN_SAW)
+        $fb : AlbumFeedback(album == Album.APHEX_TWIN_SAW, reaction == ListeningReaction.SOUNDS_DATED_MORE_RECENT)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.FLYING_LOTUS_COSMOGRAMMA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.FLYING_LOTUS_COSMOGRAMMA), setVisited(next) };
+end
+
+rule "Evaluate: Aphex Twin - Drukqs"
+    when
+        ListeningFocus(currentAlbum == Album.APHEX_TWIN_DRUKQS)
+        not AlbumFeedback(album == Album.APHEX_TWIN_DRUKQS)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.NO_DRUMS_LIKE_THE_REST.getResourceKey(),
+            ListeningReaction.STEADY_BEAT_ON_THAT.getResourceKey(),
+            ListeningReaction.COMPLEX_BEATS_WILDER.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.APHEX_TWIN_DRUKQS.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.APHEX_TWIN_DRUKQS, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Aphex Twin Drukqs -> Klaus Schulze Timewind"
+    when
+        $f : ListeningFocus(currentAlbum == Album.APHEX_TWIN_DRUKQS)
+        $fb : AlbumFeedback(album == Album.APHEX_TWIN_DRUKQS, reaction == ListeningReaction.NO_DRUMS_LIKE_THE_REST)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.KLAUS_SCHULZE_TIMEWIND.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.KLAUS_SCHULZE_TIMEWIND), setVisited(next) };
+end
+
+rule "Transition: Aphex Twin Drukqs -> The Orb"
+    when
+        $f : ListeningFocus(currentAlbum == Album.APHEX_TWIN_DRUKQS)
+        $fb : AlbumFeedback(album == Album.APHEX_TWIN_DRUKQS, reaction == ListeningReaction.STEADY_BEAT_ON_THAT)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD), setVisited(next) };
+end
+
+rule "Transition: Aphex Twin Drukqs -> Machinedrum Room(s)"
+    when
+        $f : ListeningFocus(currentAlbum == Album.APHEX_TWIN_DRUKQS)
+        $fb : AlbumFeedback(album == Album.APHEX_TWIN_DRUKQS, reaction == ListeningReaction.COMPLEX_BEATS_WILDER)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.MACHINEDRUM_ROOMS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.MACHINEDRUM_ROOMS), setVisited(next) };
+end
+
+rule "Evaluate: Klaus Schulze - Timewind"
+    when
+        ListeningFocus(currentAlbum == Album.KLAUS_SCHULZE_TIMEWIND)
+        not AlbumFeedback(album == Album.KLAUS_SCHULZE_TIMEWIND)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.MORE_DRUMS.getResourceKey(),
+            ListeningReaction.STEADY_BEAT_ON_THAT.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.KLAUS_SCHULZE_TIMEWIND.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.KLAUS_SCHULZE_TIMEWIND, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Klaus Schulze -> Autechre Amber"
+    when
+        $f : ListeningFocus(currentAlbum == Album.KLAUS_SCHULZE_TIMEWIND)
+        $fb : AlbumFeedback(album == Album.KLAUS_SCHULZE_TIMEWIND, reaction == ListeningReaction.MORE_DRUMS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.AUTECHRE_AMBER.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.AUTECHRE_AMBER), setVisited(next) };
+end
+
+rule "Transition: Klaus Schulze -> The Orb"
+    when
+        $f : ListeningFocus(currentAlbum == Album.KLAUS_SCHULZE_TIMEWIND)
+        $fb : AlbumFeedback(album == Album.KLAUS_SCHULZE_TIMEWIND, reaction == ListeningReaction.STEADY_BEAT_ON_THAT)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD), setVisited(next) };
+end
+
+rule "Evaluate: Tangerine Dream - Phaedra"
+    when
+        ListeningFocus(currentAlbum == Album.TANGERINE_DREAM_PHAEDRA)
+        not AlbumFeedback(album == Album.TANGERINE_DREAM_PHAEDRA)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.SHORTER_SONGS_CARELESSLY_HAPPY.getResourceKey(),
+            ListeningReaction.MORE_AMBIENT_STUFF.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.TANGERINE_DREAM_PHAEDRA.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.TANGERINE_DREAM_PHAEDRA, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Tangerine Dream -> Mort Garson Plantasia"
+    when
+        $f : ListeningFocus(currentAlbum == Album.TANGERINE_DREAM_PHAEDRA)
+        $fb : AlbumFeedback(album == Album.TANGERINE_DREAM_PHAEDRA, reaction == ListeningReaction.SHORTER_SONGS_CARELESSLY_HAPPY)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.MORT_GARSON_PLANTASIA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.MORT_GARSON_PLANTASIA), setVisited(next) };
+end
+
+rule "Transition: Tangerine Dream -> Global Communication 76:14"
+    when
+        $f : ListeningFocus(currentAlbum == Album.TANGERINE_DREAM_PHAEDRA)
+        $fb : AlbumFeedback(album == Album.TANGERINE_DREAM_PHAEDRA, reaction == ListeningReaction.MORE_AMBIENT_STUFF)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.GLOBAL_COMMUNICATION_76_14.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.GLOBAL_COMMUNICATION_76_14), setVisited(next) };
+end
+
+rule "Evaluate: Kanye West - 808s & Heartbreak"
+    when
+        ListeningFocus(currentAlbum == Album.KANYE_WEST_808S_AND_HEARTBREAK)
+        not AlbumFeedback(album == Album.KANYE_WEST_808S_AND_HEARTBREAK)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.NICE_HIPHOP_BEATS.getResourceKey(),
+            ListeningReaction.WANT_REAL_RAP_MUSIC.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.KANYE_WEST_808S_AND_HEARTBREAK.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.KANYE_WEST_808S_AND_HEARTBREAK, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Kanye West -> Nujabes Metaphorical Music"
+    when
+        $f : ListeningFocus(currentAlbum == Album.KANYE_WEST_808S_AND_HEARTBREAK)
+        $fb : AlbumFeedback(album == Album.KANYE_WEST_808S_AND_HEARTBREAK, reaction == ListeningReaction.NICE_HIPHOP_BEATS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.NUJABES_METAPHORICAL_MUSIC.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.NUJABES_METAPHORICAL_MUSIC), setVisited(next) };
+end
+
+rule "Transition: Kanye West -> Girl Talk Feed the Animals"
+    when
+        $f : ListeningFocus(currentAlbum == Album.KANYE_WEST_808S_AND_HEARTBREAK)
+        $fb : AlbumFeedback(album == Album.KANYE_WEST_808S_AND_HEARTBREAK, reaction == ListeningReaction.WANT_REAL_RAP_MUSIC)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.GIRL_TALK_FEED_THE_ANIMALS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.GIRL_TALK_FEED_THE_ANIMALS), setVisited(next) };
+end
+
+rule "Evaluate: Nujabes - Metaphorical Music"
+    when
+        ListeningFocus(currentAlbum == Album.NUJABES_METAPHORICAL_MUSIC)
+        not AlbumFeedback(album == Album.NUJABES_METAPHORICAL_MUSIC)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.STRANGER_WONKIER.getResourceKey(),
+            ListeningReaction.MORE_LUSH_ORGANIC_TO_DOWNTEMPO.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.NUJABES_METAPHORICAL_MUSIC.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.NUJABES_METAPHORICAL_MUSIC, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Nujabes -> TOKIMONSTA Midnight Menu"
+    when
+        $f : ListeningFocus(currentAlbum == Album.NUJABES_METAPHORICAL_MUSIC)
+        $fb : AlbumFeedback(album == Album.NUJABES_METAPHORICAL_MUSIC, reaction == ListeningReaction.STRANGER_WONKIER)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.TOKIMONSTA_MIDNIGHT_MENU.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.TOKIMONSTA_MIDNIGHT_MENU), setVisited(next) };
+end
+
+rule "Transition: Nujabes -> Bonobo Black Sands"
+    when
+        $f : ListeningFocus(currentAlbum == Album.NUJABES_METAPHORICAL_MUSIC)
+        $fb : AlbumFeedback(album == Album.NUJABES_METAPHORICAL_MUSIC, reaction == ListeningReaction.MORE_LUSH_ORGANIC_TO_DOWNTEMPO)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.BONOBO_BLACK_SANDS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.BONOBO_BLACK_SANDS), setVisited(next) };
+end
+
+rule "Evaluate: Girl Talk - Feed the Animals"
+    when
+        ListeningFocus(currentAlbum == Album.GIRL_TALK_FEED_THE_ANIMALS)
+        not AlbumFeedback(album == Album.GIRL_TALK_FEED_THE_ANIMALS)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.SAMPLING_COOL_MORE.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.GIRL_TALK_FEED_THE_ANIMALS.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.GIRL_TALK_FEED_THE_ANIMALS, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Girl Talk -> The Avalanches"
+    when
+        $f : ListeningFocus(currentAlbum == Album.GIRL_TALK_FEED_THE_ANIMALS)
+        $fb : AlbumFeedback(album == Album.GIRL_TALK_FEED_THE_ANIMALS, reaction == ListeningReaction.SAMPLING_COOL_MORE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.THE_AVALANCHES_SINCE_I_LEFT_YOU.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.THE_AVALANCHES_SINCE_I_LEFT_YOU), setVisited(next) };
+end
+
+rule "Evaluate: The Avalanches - Since I Left You"
+    when
+        ListeningFocus(currentAlbum == Album.THE_AVALANCHES_SINCE_I_LEFT_YOU)
+        not AlbumFeedback(album == Album.THE_AVALANCHES_SINCE_I_LEFT_YOU)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.MORE_SAMPLING_HIPHOP_VIBE.getResourceKey(),
+            ListeningReaction.DARKER_SADDER_MESSED_SAMPLES.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.THE_AVALANCHES_SINCE_I_LEFT_YOU.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.THE_AVALANCHES_SINCE_I_LEFT_YOU, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: The Avalanches -> DJ Shadow Endtroducing"
+    when
+        $f : ListeningFocus(currentAlbum == Album.THE_AVALANCHES_SINCE_I_LEFT_YOU)
+        $fb : AlbumFeedback(album == Album.THE_AVALANCHES_SINCE_I_LEFT_YOU, reaction == ListeningReaction.MORE_SAMPLING_HIPHOP_VIBE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.DJ_SHADOW_ENDTRODUCING.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.DJ_SHADOW_ENDTRODUCING), setVisited(next) };
+end
+
+rule "Transition: The Avalanches -> Burial Untrue"
+    when
+        $f : ListeningFocus(currentAlbum == Album.THE_AVALANCHES_SINCE_I_LEFT_YOU)
+        $fb : AlbumFeedback(album == Album.THE_AVALANCHES_SINCE_I_LEFT_YOU, reaction == ListeningReaction.DARKER_SADDER_MESSED_SAMPLES)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.BURIAL_UNTRUE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.BURIAL_UNTRUE), setVisited(next) };
+end
+
+rule "Evaluate: DJ Shadow - Endtroducing"
+    when
+        ListeningFocus(currentAlbum == Album.DJ_SHADOW_ENDTRODUCING)
+        not AlbumFeedback(album == Album.DJ_SHADOW_ENDTRODUCING)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.INSTRUMENTAL_BEATS_MORE.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.DJ_SHADOW_ENDTRODUCING.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.DJ_SHADOW_ENDTRODUCING, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: DJ Shadow -> Nujabes Metaphorical Music"
+    when
+        $f : ListeningFocus(currentAlbum == Album.DJ_SHADOW_ENDTRODUCING)
+        $fb : AlbumFeedback(album == Album.DJ_SHADOW_ENDTRODUCING, reaction == ListeningReaction.INSTRUMENTAL_BEATS_MORE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.NUJABES_METAPHORICAL_MUSIC.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.NUJABES_METAPHORICAL_MUSIC), setVisited(next) };
+end
+
+rule "Evaluate: TOKIMONSTA - Midnight Menu"
+    when
+        ListeningFocus(currentAlbum == Album.TOKIMONSTA_MIDNIGHT_MENU)
+        not AlbumFeedback(album == Album.TOKIMONSTA_MIDNIGHT_MENU)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.BEATS_MORE_SPACED_OUT.getResourceKey(),
+            ListeningReaction.DEAL_WITH_WEIRD_READY_CLASSICS.getResourceKey(),
+            ListeningReaction.EVEN_STRANGER_WONKIER.getResourceKey(),
+            ListeningReaction.KEEP_BEATS_DARK_OPERATIC.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.TOKIMONSTA_MIDNIGHT_MENU.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.TOKIMONSTA_MIDNIGHT_MENU, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: TOKIMONSTA -> Boards of Canada"
+    when
+        $f : ListeningFocus(currentAlbum == Album.TOKIMONSTA_MIDNIGHT_MENU)
+        $fb : AlbumFeedback(album == Album.TOKIMONSTA_MIDNIGHT_MENU, reaction == ListeningReaction.BEATS_MORE_SPACED_OUT)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.BOARDS_OF_CANADA_MHTRTC.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.BOARDS_OF_CANADA_MHTRTC), setVisited(next) };
+end
+
+rule "Transition: TOKIMONSTA -> Aphex Twin SAW"
+    when
+        $f : ListeningFocus(currentAlbum == Album.TOKIMONSTA_MIDNIGHT_MENU)
+        $fb : AlbumFeedback(album == Album.TOKIMONSTA_MIDNIGHT_MENU, reaction == ListeningReaction.DEAL_WITH_WEIRD_READY_CLASSICS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.APHEX_TWIN_SAW.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.APHEX_TWIN_SAW), setVisited(next) };
+end
+
+rule "Transition: TOKIMONSTA -> Flying Lotus Cosmogramma"
+    when
+        $f : ListeningFocus(currentAlbum == Album.TOKIMONSTA_MIDNIGHT_MENU)
+        $fb : AlbumFeedback(album == Album.TOKIMONSTA_MIDNIGHT_MENU, reaction == ListeningReaction.EVEN_STRANGER_WONKIER)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.FLYING_LOTUS_COSMOGRAMMA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.FLYING_LOTUS_COSMOGRAMMA), setVisited(next) };
+end
+
+rule "Transition: TOKIMONSTA -> Burial Untrue"
+    when
+        $f : ListeningFocus(currentAlbum == Album.TOKIMONSTA_MIDNIGHT_MENU)
+        $fb : AlbumFeedback(album == Album.TOKIMONSTA_MIDNIGHT_MENU, reaction == ListeningReaction.KEEP_BEATS_DARK_OPERATIC)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.BURIAL_UNTRUE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.BURIAL_UNTRUE), setVisited(next) };
+end
+
+rule "Evaluate: Burial - Untrue"
+    when
+        ListeningFocus(currentAlbum == Album.BURIAL_UNTRUE)
+        not AlbumFeedback(album == Album.BURIAL_UNTRUE)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.HAPPIER_LIGHTER_FOCUS_BEATS.getResourceKey(),
+            ListeningReaction.DROP_SAMPLES_DARK_ATMOSPHERE.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.BURIAL_UNTRUE.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.BURIAL_UNTRUE, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Burial -> TOKIMONSTA Midnight Menu"
+    when
+        $f : ListeningFocus(currentAlbum == Album.BURIAL_UNTRUE)
+        $fb : AlbumFeedback(album == Album.BURIAL_UNTRUE, reaction == ListeningReaction.HAPPIER_LIGHTER_FOCUS_BEATS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.TOKIMONSTA_MIDNIGHT_MENU.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.TOKIMONSTA_MIDNIGHT_MENU), setVisited(next) };
+end
+
+rule "Transition: Burial -> Massive Attack Mezzanine"
+    when
+        $f : ListeningFocus(currentAlbum == Album.BURIAL_UNTRUE)
+        $fb : AlbumFeedback(album == Album.BURIAL_UNTRUE, reaction == ListeningReaction.DROP_SAMPLES_DARK_ATMOSPHERE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.MASSIVE_ATTACK_MEZZANINE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.MASSIVE_ATTACK_MEZZANINE), setVisited(next) };
+end
+
+rule "Evaluate: Massive Attack - Mezzanine"
+    when
+        ListeningFocus(currentAlbum == Album.MASSIVE_ATTACK_MEZZANINE)
+        not AlbumFeedback(album == Album.MASSIVE_ATTACK_MEZZANINE)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.LIKED_FEEL_OF_BURIAL_BETTER.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.MASSIVE_ATTACK_MEZZANINE.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.MASSIVE_ATTACK_MEZZANINE, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Massive Attack -> James Blake"
+    when
+        $f : ListeningFocus(currentAlbum == Album.MASSIVE_ATTACK_MEZZANINE)
+        $fb : AlbumFeedback(album == Album.MASSIVE_ATTACK_MEZZANINE, reaction == ListeningReaction.LIKED_FEEL_OF_BURIAL_BETTER)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.JAMES_BLAKE_JAMES_BLAKE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.JAMES_BLAKE_JAMES_BLAKE), setVisited(next) };
+end
+
+rule "Evaluate: Flying Lotus - Cosmogramma"
+    when
+        ListeningFocus(currentAlbum == Album.FLYING_LOTUS_COSMOGRAMMA)
+        not AlbumFeedback(album == Album.FLYING_LOTUS_COSMOGRAMMA)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.THIS_BUT_IN_A_JUNGLE.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.FLYING_LOTUS_COSMOGRAMMA.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.FLYING_LOTUS_COSMOGRAMMA, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Flying Lotus -> Lone Galaxy Garden"
+    when
+        $f : ListeningFocus(currentAlbum == Album.FLYING_LOTUS_COSMOGRAMMA)
+        $fb : AlbumFeedback(album == Album.FLYING_LOTUS_COSMOGRAMMA, reaction == ListeningReaction.THIS_BUT_IN_A_JUNGLE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.LONE_GALAXY_GARDEN.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.LONE_GALAXY_GARDEN), setVisited(next) };
+end
+
+rule "Evaluate: Lone - Galaxy Garden"
+    when
+        ListeningFocus(currentAlbum == Album.LONE_GALAXY_GARDEN)
+        not AlbumFeedback(album == Album.LONE_GALAXY_GARDEN)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.RAINFOREST_SLIGHTLY_LESS_CRAZY.getResourceKey(),
+            ListeningReaction.STRANGE_VOCALS_AND_DRUMS.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.LONE_GALAXY_GARDEN.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.LONE_GALAXY_GARDEN, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Lone -> FSOL Lifeforms"
+    when
+        $f : ListeningFocus(currentAlbum == Album.LONE_GALAXY_GARDEN)
+        $fb : AlbumFeedback(album == Album.LONE_GALAXY_GARDEN, reaction == ListeningReaction.RAINFOREST_SLIGHTLY_LESS_CRAZY)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.FSOL_LIFEFORMS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.FSOL_LIFEFORMS), setVisited(next) };
+end
+
+rule "Transition: Lone -> Machinedrum Room(s)"
+    when
+        $f : ListeningFocus(currentAlbum == Album.LONE_GALAXY_GARDEN)
+        $fb : AlbumFeedback(album == Album.LONE_GALAXY_GARDEN, reaction == ListeningReaction.STRANGE_VOCALS_AND_DRUMS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.MACHINEDRUM_ROOMS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.MACHINEDRUM_ROOMS), setVisited(next) };
+end
+
+rule "Evaluate: Machinedrum - Room(s)"
+    when
+        ListeningFocus(currentAlbum == Album.MACHINEDRUM_ROOMS)
+        not AlbumFeedback(album == Album.MACHINEDRUM_ROOMS)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.DRUMS_TEN_TIMES_LOUDER_CRAZIER.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.MACHINEDRUM_ROOMS.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.MACHINEDRUM_ROOMS, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Machinedrum -> Venetian Snares"
+    when
+        $f : ListeningFocus(currentAlbum == Album.MACHINEDRUM_ROOMS)
+        $fb : AlbumFeedback(album == Album.MACHINEDRUM_ROOMS, reaction == ListeningReaction.DRUMS_TEN_TIMES_LOUDER_CRAZIER)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.VENETIAN_SNARES_ROSSZ_CSILLAG.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.VENETIAN_SNARES_ROSSZ_CSILLAG), setVisited(next) };
+end
+
+rule "Evaluate: Venetian Snares"
+    when
+        ListeningFocus(currentAlbum == Album.VENETIAN_SNARES_ROSSZ_CSILLAG)
+        not AlbumFeedback(album == Album.VENETIAN_SNARES_ROSSZ_CSILLAG)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.CALM_DRUMS_LIKE_ORCHESTRAL.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.VENETIAN_SNARES_ROSSZ_CSILLAG.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.VENETIAN_SNARES_ROSSZ_CSILLAG, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Venetian Snares -> Kashiwa Daisuke"
+    when
+        $f : ListeningFocus(currentAlbum == Album.VENETIAN_SNARES_ROSSZ_CSILLAG)
+        $fb : AlbumFeedback(album == Album.VENETIAN_SNARES_ROSSZ_CSILLAG, reaction == ListeningReaction.CALM_DRUMS_LIKE_ORCHESTRAL)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.KASHIWA_DAISUKE_PROGRAM_MUSIC.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.KASHIWA_DAISUKE_PROGRAM_MUSIC), setVisited(next) };
+end
+
+rule "Evaluate: The Orb"
+    when
+        ListeningFocus(currentAlbum == Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD)
+        not AlbumFeedback(album == Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.LITTLE_BIT_LESS_AMBIENT.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: The Orb -> FSOL Accelerator"
+    when
+        $f : ListeningFocus(currentAlbum == Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD)
+        $fb : AlbumFeedback(album == Album.THE_ORB_ADVENTURES_BEYOND_ULTRAWORLD, reaction == ListeningReaction.LITTLE_BIT_LESS_AMBIENT)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.FSOL_ACCELERATOR.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.FSOL_ACCELERATOR), setVisited(next) };
+end
+
+rule "Evaluate: FSOL - Lifeforms"
+    when
+        ListeningFocus(currentAlbum == Album.FSOL_LIFEFORMS)
+        not AlbumFeedback(album == Album.FSOL_LIFEFORMS)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.READY_FOR_SOME_AMBIENT.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.FSOL_LIFEFORMS.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.FSOL_LIFEFORMS, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: FSOL Lifeforms -> Global Communication 76:14"
+    when
+        $f : ListeningFocus(currentAlbum == Album.FSOL_LIFEFORMS)
+        $fb : AlbumFeedback(album == Album.FSOL_LIFEFORMS, reaction == ListeningReaction.READY_FOR_SOME_AMBIENT)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.GLOBAL_COMMUNICATION_76_14.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.GLOBAL_COMMUNICATION_76_14), setVisited(next) };
+end
+
+rule "Evaluate: FSOL - Accelerator"
+    when
+        ListeningFocus(currentAlbum == Album.FSOL_ACCELERATOR)
+        not AlbumFeedback(album == Album.FSOL_ACCELERATOR)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.MORE_LIFEFORMS.getResourceKey(),
+            ListeningReaction.FAST_HARD_HITTING_DRUMS.getResourceKey(),
+            ListeningReaction.FEEL_LIKE_ON_DRUGS.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.FSOL_ACCELERATOR.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.FSOL_ACCELERATOR, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: FSOL Accelerator -> FSOL Lifeforms"
+    when
+        $f : ListeningFocus(currentAlbum == Album.FSOL_ACCELERATOR)
+        $fb : AlbumFeedback(album == Album.FSOL_ACCELERATOR, reaction == ListeningReaction.MORE_LIFEFORMS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.FSOL_LIFEFORMS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.FSOL_LIFEFORMS), setVisited(next) };
+end
+
+rule "Transition: FSOL Accelerator -> Goldie Timeless"
+    when
+        $f : ListeningFocus(currentAlbum == Album.FSOL_ACCELERATOR)
+        $fb : AlbumFeedback(album == Album.FSOL_ACCELERATOR, reaction == ListeningReaction.FAST_HARD_HITTING_DRUMS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.GOLDIE_TIMELESS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.GOLDIE_TIMELESS), setVisited(next) };
+end
+
+rule "Transition: FSOL Accelerator -> Shpongle"
+    when
+        $f : ListeningFocus(currentAlbum == Album.FSOL_ACCELERATOR)
+        $fb : AlbumFeedback(album == Album.FSOL_ACCELERATOR, reaction == ListeningReaction.FEEL_LIKE_ON_DRUGS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.SHPONGLE_ARE_YOU_SHPONGLED.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.SHPONGLE_ARE_YOU_SHPONGLED), setVisited(next) };
+end
+
+rule "Evaluate: Global Communication - 76:14"
+    when
+        ListeningFocus(currentAlbum == Album.GLOBAL_COMMUNICATION_76_14)
+        not AlbumFeedback(album == Album.GLOBAL_COMMUNICATION_76_14)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.EVEN_MORE_AMBIENT.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.GLOBAL_COMMUNICATION_76_14.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.GLOBAL_COMMUNICATION_76_14, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Global Communication -> Brian Eno Ambient 2"
+    when
+        $f : ListeningFocus(currentAlbum == Album.GLOBAL_COMMUNICATION_76_14)
+        $fb : AlbumFeedback(album == Album.GLOBAL_COMMUNICATION_76_14, reaction == ListeningReaction.EVEN_MORE_AMBIENT)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.BRIAN_ENO_AMBIENT_2.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.BRIAN_ENO_AMBIENT_2), setVisited(next) };
+end
+
+rule "Evaluate: Brian Eno - Ambient 2"
+    when
+        ListeningFocus(currentAlbum == Album.BRIAN_ENO_AMBIENT_2)
+        not AlbumFeedback(album == Album.BRIAN_ENO_AMBIENT_2)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.TOO_BUSY_FOR_ME.getResourceKey(),
+            ListeningReaction.MIX_AMBIENT_AND_ORBITAL.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.BRIAN_ENO_AMBIENT_2.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.BRIAN_ENO_AMBIENT_2, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Brian Eno Ambient 2 -> Brian Eno Ambient 1"
+    when
+        $f : ListeningFocus(currentAlbum == Album.BRIAN_ENO_AMBIENT_2)
+        $fb : AlbumFeedback(album == Album.BRIAN_ENO_AMBIENT_2, reaction == ListeningReaction.TOO_BUSY_FOR_ME)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.BRIAN_ENO_AMBIENT_1.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.BRIAN_ENO_AMBIENT_1), setVisited(next) };
+end
+
+rule "Transition: Brian Eno Ambient 2 -> Jon Hopkins Immunity"
+    when
+        $f : ListeningFocus(currentAlbum == Album.BRIAN_ENO_AMBIENT_2)
+        $fb : AlbumFeedback(album == Album.BRIAN_ENO_AMBIENT_2, reaction == ListeningReaction.MIX_AMBIENT_AND_ORBITAL)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.JON_HOPKINS_IMMUNITY.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.JON_HOPKINS_IMMUNITY), setVisited(next) };
+end
+
+rule "Evaluate: Orbital - Brown Album"
+    when
+        ListeningFocus(currentAlbum == Album.ORBITAL_BROWN_ALBUM)
+        not AlbumFeedback(album == Album.ORBITAL_BROWN_ALBUM)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.LIKED_HALCYON_ON_AND_ON.getResourceKey(),
+            ListeningReaction.MIX_AMBIENT_AND_ORBITAL.getResourceKey(),
+            ListeningReaction.LESS_MELODY_MORE_SUBTLE.getResourceKey(),
+            ListeningReaction.NEVER_STOP_DANCING.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.ORBITAL_BROWN_ALBUM.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.ORBITAL_BROWN_ALBUM, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Orbital -> Global Communication 76:14"
+    when
+        $f : ListeningFocus(currentAlbum == Album.ORBITAL_BROWN_ALBUM)
+        $fb : AlbumFeedback(album == Album.ORBITAL_BROWN_ALBUM, reaction == ListeningReaction.LIKED_HALCYON_ON_AND_ON)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.GLOBAL_COMMUNICATION_76_14.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.GLOBAL_COMMUNICATION_76_14), setVisited(next) };
+end
+
+rule "Transition: Orbital -> Jon Hopkins Immunity"
+    when
+        $f : ListeningFocus(currentAlbum == Album.ORBITAL_BROWN_ALBUM)
+        $fb : AlbumFeedback(album == Album.ORBITAL_BROWN_ALBUM, reaction == ListeningReaction.MIX_AMBIENT_AND_ORBITAL)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.JON_HOPKINS_IMMUNITY.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.JON_HOPKINS_IMMUNITY), setVisited(next) };
+end
+
+rule "Transition: Orbital -> Villalobos Alcachofa"
+    when
+        $f : ListeningFocus(currentAlbum == Album.ORBITAL_BROWN_ALBUM)
+        $fb : AlbumFeedback(album == Album.ORBITAL_BROWN_ALBUM, reaction == ListeningReaction.LESS_MELODY_MORE_SUBTLE)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.VILLALOBOS_ALCACHOFA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.VILLALOBOS_ALCACHOFA), setVisited(next) };
+end
+
+rule "Transition: Orbital -> Daft Punk Discovery"
+    when
+        $f : ListeningFocus(currentAlbum == Album.ORBITAL_BROWN_ALBUM)
+        $fb : AlbumFeedback(album == Album.ORBITAL_BROWN_ALBUM, reaction == ListeningReaction.NEVER_STOP_DANCING)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.DAFT_PUNK_DISCOVERY.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.DAFT_PUNK_DISCOVERY), setVisited(next) };
+end
+
+rule "Evaluate: Jon Hopkins - Immunity"
+    when
+        ListeningFocus(currentAlbum == Album.JON_HOPKINS_IMMUNITY)
+        not AlbumFeedback(album == Album.JON_HOPKINS_IMMUNITY)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.LIKED_PIANO_NOT_HEAVY.getResourceKey(),
+            ListeningReaction.LIKED_HEAVIER_BITS_COLLIDER.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.JON_HOPKINS_IMMUNITY.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.JON_HOPKINS_IMMUNITY, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Jon Hopkins -> Helios Eingya"
+    when
+        $f : ListeningFocus(currentAlbum == Album.JON_HOPKINS_IMMUNITY)
+        $fb : AlbumFeedback(album == Album.JON_HOPKINS_IMMUNITY, reaction == ListeningReaction.LIKED_PIANO_NOT_HEAVY)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.HELIOS_EINGYA.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.HELIOS_EINGYA), setVisited(next) };
+end
+
+rule "Transition: Jon Hopkins -> Daft Punk Discovery"
+    when
+        $f : ListeningFocus(currentAlbum == Album.JON_HOPKINS_IMMUNITY)
+        $fb : AlbumFeedback(album == Album.JON_HOPKINS_IMMUNITY, reaction == ListeningReaction.LIKED_HEAVIER_BITS_COLLIDER)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.DAFT_PUNK_DISCOVERY.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.DAFT_PUNK_DISCOVERY), setVisited(next) };
+end
+
+rule "Evaluate: Daft Punk - Discovery"
+    when
+        ListeningFocus(currentAlbum == Album.DAFT_PUNK_DISCOVERY)
+        not AlbumFeedback(album == Album.DAFT_PUNK_DISCOVERY)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.EXPLORE_DEEPER_ELECTRONIC_ORBITAL.getResourceKey(),
+            ListeningReaction.FUN_STUFF_MORE_TRIBAL.getResourceKey(),
+            ListeningReaction.ESSENTIAL_DIVERSE_DANCE_COLLECTION.getResourceKey(),
+            ListeningReaction.DIRTIER.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.DAFT_PUNK_DISCOVERY.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.DAFT_PUNK_DISCOVERY, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Daft Punk -> Orbital Brown Album"
+    when
+        $f : ListeningFocus(currentAlbum == Album.DAFT_PUNK_DISCOVERY)
+        $fb : AlbumFeedback(album == Album.DAFT_PUNK_DISCOVERY, reaction == ListeningReaction.EXPLORE_DEEPER_ELECTRONIC_ORBITAL)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.ORBITAL_BROWN_ALBUM.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.ORBITAL_BROWN_ALBUM), setVisited(next) };
+end
+
+rule "Transition: Daft Punk -> Shpongle"
+    when
+        $f : ListeningFocus(currentAlbum == Album.DAFT_PUNK_DISCOVERY)
+        $fb : AlbumFeedback(album == Album.DAFT_PUNK_DISCOVERY, reaction == ListeningReaction.FUN_STUFF_MORE_TRIBAL)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.SHPONGLE_ARE_YOU_SHPONGLED.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.SHPONGLE_ARE_YOU_SHPONGLED), setVisited(next) };
+end
+
+rule "Transition: Daft Punk -> Sasha & John Digweed"
+    when
+        $f : ListeningFocus(currentAlbum == Album.DAFT_PUNK_DISCOVERY)
+        $fb : AlbumFeedback(album == Album.DAFT_PUNK_DISCOVERY, reaction == ListeningReaction.ESSENTIAL_DIVERSE_DANCE_COLLECTION)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.SASHA_JOHN_DIGWEED_NORTHERN_EXPOSURE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.SASHA_JOHN_DIGWEED_NORTHERN_EXPOSURE), setVisited(next) };
+end
+
+rule "Transition: Daft Punk -> Justice Cross"
+    when
+        $f : ListeningFocus(currentAlbum == Album.DAFT_PUNK_DISCOVERY)
+        $fb : AlbumFeedback(album == Album.DAFT_PUNK_DISCOVERY, reaction == ListeningReaction.DIRTIER)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.JUSTICE_CROSS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.JUSTICE_CROSS), setVisited(next) };
+end
+
+rule "Evaluate: Shpongle - Are You Shpongled?"
+    when
+        ListeningFocus(currentAlbum == Album.SHPONGLE_ARE_YOU_SHPONGLED)
+        not AlbumFeedback(album == Album.SHPONGLE_ARE_YOU_SHPONGLED)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.FAST_HARD_HITTING_DRUMS.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.SHPONGLE_ARE_YOU_SHPONGLED.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.SHPONGLE_ARE_YOU_SHPONGLED, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Shpongle -> Goldie Timeless"
+    when
+        $f : ListeningFocus(currentAlbum == Album.SHPONGLE_ARE_YOU_SHPONGLED)
+        $fb : AlbumFeedback(album == Album.SHPONGLE_ARE_YOU_SHPONGLED, reaction == ListeningReaction.FAST_HARD_HITTING_DRUMS)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.GOLDIE_TIMELESS.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.GOLDIE_TIMELESS), setVisited(next) };
+end
+
+rule "Evaluate: Goldie - Timeless"
+    when
+        ListeningFocus(currentAlbum == Album.GOLDIE_TIMELESS)
+        not AlbumFeedback(album == Album.GOLDIE_TIMELESS)
+        not FinalRecommendation()
+    then
+        List<String> opts = Arrays.asList(
+            ListeningReaction.EXPLORING_FROZEN_WASTELAND.getResourceKey(),
+            ListeningReaction.KEEP_THIS_ALBUM.getResourceKey()
+        );
+        String ans = gui.ask(Album.GOLDIE_TIMELESS.getResourceKey(), "PROMPT_ALBUM_REACTION", opts);
+        insert(new AlbumFeedback(Album.GOLDIE_TIMELESS, ListeningReaction.valueOf(ans)));
+end
+
+rule "Transition: Goldie -> Sasha & John Digweed"
+    when
+        $f : ListeningFocus(currentAlbum == Album.GOLDIE_TIMELESS)
+        $fb : AlbumFeedback(album == Album.GOLDIE_TIMELESS, reaction == ListeningReaction.EXPLORING_FROZEN_WASTELAND)
+    then
+        retract($fb);
+        List<String> next = new ArrayList<String>($f.getVisited());
+        next.add(Album.SASHA_JOHN_DIGWEED_NORTHERN_EXPOSURE.getResourceKey());
+        modify($f) { setCurrentAlbum(Album.SASHA_JOHN_DIGWEED_NORTHERN_EXPOSURE), setVisited(next) };
+end
